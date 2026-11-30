@@ -35,6 +35,12 @@ public class PlayerService {
         return playerRepository.findAll().stream().map(playerMapper::toResponse).toList();
     }
 
+    public List<PlayerResponse> getMine(UserPrincipal caller) {
+        return playerRepository.findAllById(playerAccessService.getOwnChildIds(caller)).stream()
+                .map(playerMapper::toResponse)
+                .toList();
+    }
+
     public PlayerResponse update(Long id, PlayerRequest request) {
         Player player = findEntityById(id);
         playerMapper.updateEntity(player, request);

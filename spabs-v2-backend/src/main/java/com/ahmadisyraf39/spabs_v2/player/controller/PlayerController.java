@@ -42,6 +42,11 @@ public class PlayerController {
         return ResponseEntity.ok(playerService.getAll());
     }
 
+    @GetMapping("/mine")
+    public ResponseEntity<List<PlayerResponse>> getMine(@AuthenticationPrincipal UserPrincipal principal) {
+        return ResponseEntity.ok(playerService.getMine(principal));
+    }
+
     @PutMapping("/{id}")
     public ResponseEntity<PlayerResponse> update(@PathVariable Long id, @Valid @RequestBody PlayerRequest request) {
         return ResponseEntity.ok(playerService.update(id, request));
