@@ -169,7 +169,7 @@ public class PasswordResetTests extends BaseApiTest {
     }
 
     // Known bug: change-password accepts short passwords (see issue #19). Remove the group once fixed.
-    @Test(groups = "known-bugs")
+    @Test
     public void changePassword_tooShortNewPassword_returns400() {
         String email = newUser();
 
@@ -180,7 +180,8 @@ public class PasswordResetTests extends BaseApiTest {
             .put(CHANGE_PASSWORD_ENDPOINT)
         .then()
             .log().ifValidationFails()
-            .statusCode(400);
+            .statusCode(400)
+            .body("message", equalTo("newPassword: newPassword must be at least 8 characters"));
     }
 
     // Helpers

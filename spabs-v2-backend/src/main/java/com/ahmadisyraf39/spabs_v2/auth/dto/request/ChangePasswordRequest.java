@@ -1,6 +1,7 @@
 package com.ahmadisyraf39.spabs_v2.auth.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -18,5 +19,6 @@ public class ChangePasswordRequest {
     private String currentPassword;
 
     @NotBlank
+    @Size(min = 8, message = "newPassword must be at least 8 characters")
     private String newPassword;
 }
