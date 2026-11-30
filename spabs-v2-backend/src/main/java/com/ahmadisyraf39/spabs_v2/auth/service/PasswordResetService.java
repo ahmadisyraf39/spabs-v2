@@ -13,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -28,6 +29,7 @@ public class PasswordResetService {
     @Value("${app.password-reset.token-expiry-minutes}")
     private long tokenExpiryMinutes;
 
+    @Transactional
     public void requestReset(String email) {
         userRepository.findByEmail(email).ifPresent(user -> {
             passwordResetTokenRepository.deleteByUserId(user.getId());
@@ -41,6 +43,7 @@ public class PasswordResetService {
         });
     }
 
+    @Transactional(noRollbackFor = InvalidRequestException.class)
     public void resetPassword(String token, String newPassword) {
         PasswordResetToken resetToken = passwordResetTokenRepository
                 .findByToken(token)
