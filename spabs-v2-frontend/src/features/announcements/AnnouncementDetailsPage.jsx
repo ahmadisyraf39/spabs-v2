@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getAnnouncement } from '../../lib/api/announcements'
 import { getTeam } from '../../lib/api/teams'
-import { getUsers } from '../../lib/api/users'
 
 export default function AnnouncementDetailsPage() {
   const { id } = useParams()
@@ -21,16 +20,10 @@ export default function AnnouncementDetailsPage() {
       try {
         const a = await getAnnouncement(id)
         if (cancelled) return
-        setAnnouncement(a)
-        const [team, users] = await Promise.all([
-          a.teamId ? getTeam(a.teamId) : null,
-          getUsers(),
-        ])
+        const team = a.teamId ? await getTeam(a.teamId) : null
         if (cancelled) return
         setTeamName(team?.name ?? null)
-        setAuthorName(
-          users.find((u) => u.id === a.createdByUserId)?.fullName ?? `User #${a.createdByUserId}`,
-        )
+        setAuthorName(a.createdByName ?? `User #${a.createdByUserId}`)
       } catch (err) {
         if (!cancelled) setError(err.message ?? 'Unable to load announcement.')
       } finally {
