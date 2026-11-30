@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { getMyParentProfile } from '../../lib/api/profiles'
-import { getPlayersForParent } from '../../lib/playerRelations'
+import { getMyChildren } from '../../lib/playerRelations'
 import { getTeamHistoryForPlayer } from '../../lib/teamRelations'
 import { getAttendanceSummary } from '../../lib/api/attendances'
 import { getPlayerTeamProgress } from '../../lib/api/playerProgress'
@@ -34,7 +34,7 @@ export default function ParentDashboard() {
       setError(null)
       try {
         const parent = await getMyParentProfile()
-        const kids = await getPlayersForParent(parent.id)
+        const kids = await getMyChildren(parent.id)
         if (cancelled) return
         setChildren(kids)
 

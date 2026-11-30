@@ -4,7 +4,7 @@ import SortableTh from '../../components/ui/SortableTh'
 import { getFeeRecordsByPlayer } from '../../lib/api/feeRecords'
 import { getMyParentProfile } from '../../lib/api/profiles'
 import { formatCurrency } from '../../lib/formatCurrency'
-import { getPlayersForParent } from '../../lib/playerRelations'
+import { getMyChildren } from '../../lib/playerRelations'
 import { usePagination } from '../../lib/usePagination'
 import { useSort } from '../../lib/useSort'
 import { PAYMENT_STATUSES, feeStatusBadgeClass } from '../finance/feeEnums'
@@ -25,7 +25,7 @@ export default function ParentFeesPage() {
       setError(null)
       try {
         const parent = await getMyParentProfile()
-        const kids = await getPlayersForParent(parent.id)
+        const kids = await getMyChildren(parent.id)
         if (cancelled) return
         const recordLists = await Promise.all(kids.map((k) => getFeeRecordsByPlayer(k.id)))
         if (cancelled) return

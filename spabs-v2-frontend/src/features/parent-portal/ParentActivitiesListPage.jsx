@@ -7,7 +7,7 @@ import { getMyParentProfile } from '../../lib/api/profiles'
 import { getTeams } from '../../lib/api/teams'
 import { getAttendanceHistoryForPlayer } from '../../lib/activityRelations'
 import { formatDateTime, getActivityTimeframe } from '../../lib/dateTimeUtils'
-import { getPlayersForParent } from '../../lib/playerRelations'
+import { getMyChildren } from '../../lib/playerRelations'
 import { getTeamHistoryForPlayer } from '../../lib/teamRelations'
 import { usePagination } from '../../lib/usePagination'
 import { useSort } from '../../lib/useSort'
@@ -34,7 +34,7 @@ export default function ParentActivitiesListPage() {
       try {
         const parent = await getMyParentProfile()
         const [kids, allTeams, allActivities] = await Promise.all([
-          getPlayersForParent(parent.id),
+          getMyChildren(parent.id),
           getTeams(),
           getActivities(),
         ])
