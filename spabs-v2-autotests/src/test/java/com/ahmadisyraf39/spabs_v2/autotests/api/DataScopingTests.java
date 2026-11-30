@@ -77,6 +77,19 @@ public class DataScopingTests extends BaseApiTest {
             .body("id", equalTo(ownChildId));
     }
 
+    @Test
+    public void parent_myPlayers_listsOwnChildrenOnly() {
+        given()
+            .spec(parentSpec)
+        .when()
+            .get("/players/mine")
+        .then()
+            .log().ifValidationFails()
+            .statusCode(200)
+            .body("id", hasItem(ownChildId))
+            .body("id", not(hasItem(otherChildId)));
+    }
+
     // Correctly protected endpoints
     @DataProvider(name = "parentForbiddenRequests")
     public Object[][] parentForbiddenRequests() {
@@ -85,25 +98,15 @@ public class DataScopingTests extends BaseApiTest {
                 { "another parent's activities",  "/activities?parentId=" + otherParentId },
                 { "every user's account details",         "/users" },
                 { "every parent's address/contact",       "/parents" },
+                { "another child's profile",            "/players/" + otherChildId },
+                { "another child's attendance",         "/attendances?playerId=" + otherChildId },
+                { "another child's attendance summary", "/attendances/summary?playerId=" + otherChildId + "&teamId=" + otherTeamId },
+                { "every child's profile",              "/players" },
         };
     }
 
     @Test(dataProvider = "parentForbiddenRequests")
     public void parent_accessingOtherFamiliesData_returns403(String description, String path) {
-        assertForbidden(parentSpec, path);
-    }
-
-    // Known data exposure bugs: see issues #8 and #9. Remove the group once fixed.
-    @DataProvider(name = "parentKnownBugRequests")
-    public Object[][] parentKnownBugRequests() {
-        return new Object[][] {
-                { "another child's profile (#9)",         "/players/" + otherChildId },
-                { "another child's attendance (#9)",      "/attendances?playerId=" + otherChildId },
-        };
-    }
-
-    @Test(dataProvider = "parentKnownBugRequests", groups = "known-bugs")
-    public void parent_accessingOtherFamiliesData_knownBug_returns403(String description, String path) {
         assertForbidden(parentSpec, path);
     }
 
