@@ -2,11 +2,10 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Pagination from '../../components/ui/Pagination'
 import { getAttendanceSummary } from '../../lib/api/attendances'
-import { getPlayer } from '../../lib/api/players'
+import { getPlayer, getPlayerGuardians } from '../../lib/api/players'
 import { getPlayerTeamProgress } from '../../lib/api/playerProgress'
 import { getAge } from '../../lib/ageUtils'
 import { attendanceProgressColor } from '../../lib/attendanceUtils'
-import { getGuardiansForPlayer } from '../../lib/playerRelations'
 import { getTeamHistoryForPlayer } from '../../lib/teamRelations'
 import { usePagination } from '../../lib/usePagination'
 import { moduleProgressColor } from '../progress/progressEnums'
@@ -28,7 +27,7 @@ export default function CoachPlayerDetailsPage() {
       try {
         const [p, guardianList, teamHistory] = await Promise.all([
           getPlayer(playerId),
-          getGuardiansForPlayer(playerId),
+          getPlayerGuardians(playerId),
           getTeamHistoryForPlayer(playerId),
         ])
         if (cancelled) return

@@ -8,6 +8,14 @@ export function getPlayer(id) {
   return apiFetch(`/players/${id}`)
 }
 
+export function getMyPlayers() {
+  return apiFetch('/players/mine')
+}
+
+export function getPlayerGuardians(playerId) {
+  return apiFetch(`/players/${playerId}/guardians`)
+}
+
 export function createPlayer(data) {
   return apiFetch('/players', { method: 'POST', body: data })
 }

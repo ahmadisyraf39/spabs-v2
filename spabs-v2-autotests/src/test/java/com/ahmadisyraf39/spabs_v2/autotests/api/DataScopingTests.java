@@ -77,6 +77,19 @@ public class DataScopingTests extends BaseApiTest {
             .body("id", equalTo(ownChildId));
     }
 
+    @Test
+    public void parent_myPlayers_listsOwnChildrenOnly() {
+        given()
+            .spec(parentSpec)
+        .when()
+            .get("/players/mine")
+        .then()
+            .log().ifValidationFails()
+            .statusCode(200)
+            .body("id", hasItem(ownChildId))
+            .body("id", not(hasItem(otherChildId)));
+    }
+
     // Correctly protected endpoints
     @DataProvider(name = "parentForbiddenRequests")
     public Object[][] parentForbiddenRequests() {
@@ -85,6 +98,11 @@ public class DataScopingTests extends BaseApiTest {
                 { "another parent's activities",  "/activities?parentId=" + otherParentId },
                 { "every user's account details",         "/users" },
                 { "every parent's address/contact",       "/parents" },
+                { "another child's profile",            "/players/" + otherChildId },
+                { "another child's attendance",         "/attendances?playerId=" + otherChildId },
+                { "another child's attendance summary", "/attendances/summary?playerId=" + otherChildId + "&teamId=" + otherTeamId },
+                { "every child's profile",              "/players" },
+                { "another child's guardians", "/players/" + otherChildId + "/guardians" },
         };
     }
 
@@ -93,18 +111,28 @@ public class DataScopingTests extends BaseApiTest {
         assertForbidden(parentSpec, path);
     }
 
-    // Known data exposure bugs: see issues #8 and #9. Remove the group once fixed.
-    @DataProvider(name = "parentKnownBugRequests")
-    public Object[][] parentKnownBugRequests() {
-        return new Object[][] {
-                { "another child's profile (#9)",         "/players/" + otherChildId },
-                { "another child's attendance (#9)",      "/attendances?playerId=" + otherChildId },
-        };
+    @Test
+    public void parent_viewingOwnChildGuardians_returns200() {
+        given()
+            .spec(parentSpec)
+        .when()
+            .get("/players/{id}/guardians", ownChildId)
+        .then()
+            .log().ifValidationFails()
+            .statusCode(200)
+            .body("size()", greaterThan(0));
     }
 
-    @Test(dataProvider = "parentKnownBugRequests", groups = "known-bugs")
-    public void parent_accessingOtherFamiliesData_knownBug_returns403(String description, String path) {
-        assertForbidden(parentSpec, path);
+    @Test
+    public void coach_viewingOwnTeamCoachingStaff_returns200() {
+        given()
+            .spec(coachSpec)
+        .when()
+            .get("/teams/{id}/coaches", ownTeamId)
+        .then()
+            .log().ifValidationFails()
+            .statusCode(200)
+            .body("size()", greaterThan(0));
     }
 
     //Coach

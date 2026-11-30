@@ -1,6 +1,7 @@
 package com.ahmadisyraf39.spabs_v2.team.controller;
 
 import com.ahmadisyraf39.spabs_v2.team.dto.request.TeamRequest;
+import com.ahmadisyraf39.spabs_v2.team.dto.response.CoachingStaffResponse;
 import com.ahmadisyraf39.spabs_v2.team.dto.response.TeamResponse;
 import com.ahmadisyraf39.spabs_v2.team.service.TeamService;
 import jakarta.validation.Valid;
@@ -37,6 +38,11 @@ public class TeamController {
     @GetMapping
     public ResponseEntity<List<TeamResponse>> getAll() {
         return ResponseEntity.ok(teamService.getAll());
+    }
+
+    @GetMapping("/{id}/coaches")
+    public ResponseEntity<List<CoachingStaffResponse>> getCoachingStaff(@PathVariable Long id) {
+        return ResponseEntity.ok(teamService.getCoachingStaff(id));
     }
 
     @PutMapping("/{id}")

@@ -24,6 +24,7 @@ import com.ahmadisyraf39.spabs_v2.membership.entity.enums.CoachTeamStatus;
 import com.ahmadisyraf39.spabs_v2.membership.repository.CoachTeamRepository;
 import com.ahmadisyraf39.spabs_v2.player.entity.Player;
 import com.ahmadisyraf39.spabs_v2.player.repository.PlayerRepository;
+import com.ahmadisyraf39.spabs_v2.player.service.PlayerAccessService;
 import com.ahmadisyraf39.spabs_v2.security.UserPrincipal;
 import com.ahmadisyraf39.spabs_v2.team.entity.Team;
 import com.ahmadisyraf39.spabs_v2.team.repository.TeamRepository;
@@ -66,6 +67,9 @@ class AttendanceServiceTest {
 
     @Mock
     private TeamRepository teamRepository;
+
+    @Mock
+    private PlayerAccessService playerAccessService;
 
     @InjectMocks
     private AttendanceService attendanceService;
@@ -262,7 +266,8 @@ class AttendanceServiceTest {
         when(attendanceRepository.findByPlayerId(5L)).thenReturn(records);
         when(attendanceMapper.toResponse(any())).thenReturn(AttendanceResponse.builder().build());
 
-        AttendanceSummaryResponse summary = attendanceService.getSummary(5L, 10L);
+        UserPrincipal admin = principal(UserRole.ADMIN, 1L);
+        AttendanceSummaryResponse summary = attendanceService.getSummary(5L, 10L, admin);
 
         // total=5, excused=1, considered=4, present+late=3 -> 75.0%
         assertThat(summary.getTotalRecords()).isEqualTo(5);
@@ -271,6 +276,8 @@ class AttendanceServiceTest {
         assertThat(summary.getAbsentCount()).isEqualTo(1);
         assertThat(summary.getExcusedCount()).isEqualTo(1);
         assertThat(summary.getAttendancePercentage()).isEqualTo(75.0);
+
+        verify(playerAccessService).assertCanView(admin, 5L);
     }
 
     @Test
@@ -279,9 +286,11 @@ class AttendanceServiceTest {
         when(teamRepository.existsById(10L)).thenReturn(true);
         when(attendanceRepository.findByPlayerId(5L)).thenReturn(List.of());
 
-        AttendanceSummaryResponse summary = attendanceService.getSummary(5L, 10L);
+        UserPrincipal admin = principal(UserRole.ADMIN, 1L);
+        AttendanceSummaryResponse summary = attendanceService.getSummary(5L, 10L, admin);
 
         assertThat(summary.getAttendancePercentage()).isEqualTo(0.0);
+        verify(playerAccessService).assertCanView(admin, 5L);
     }
 
     @Test
@@ -295,8 +304,10 @@ class AttendanceServiceTest {
                         .build()));
         when(attendanceMapper.toResponse(any())).thenReturn(AttendanceResponse.builder().build());
 
-        AttendanceSummaryResponse summary = attendanceService.getSummary(5L, 10L);
+        UserPrincipal admin = principal(UserRole.ADMIN, 1L);
+        AttendanceSummaryResponse summary = attendanceService.getSummary(5L, 10L, admin);
 
         assertThat(summary.getAttendancePercentage()).isEqualTo(0.0);
+        verify(playerAccessService).assertCanView(admin, 5L);
     }
 }

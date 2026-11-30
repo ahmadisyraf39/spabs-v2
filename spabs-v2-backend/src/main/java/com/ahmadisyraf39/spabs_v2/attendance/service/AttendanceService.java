@@ -17,6 +17,7 @@ import com.ahmadisyraf39.spabs_v2.membership.entity.enums.CoachTeamStatus;
 import com.ahmadisyraf39.spabs_v2.membership.repository.CoachTeamRepository;
 import com.ahmadisyraf39.spabs_v2.player.entity.Player;
 import com.ahmadisyraf39.spabs_v2.player.repository.PlayerRepository;
+import com.ahmadisyraf39.spabs_v2.player.service.PlayerAccessService;
 import com.ahmadisyraf39.spabs_v2.security.UserPrincipal;
 import com.ahmadisyraf39.spabs_v2.team.repository.TeamRepository;
 import com.ahmadisyraf39.spabs_v2.user.entity.Coach;
@@ -40,6 +41,7 @@ public class AttendanceService {
     private final CoachRepository coachRepository;
     private final CoachTeamRepository coachTeamRepository;
     private final TeamRepository teamRepository;
+    private final PlayerAccessService playerAccessService;
 
     @Value("${app.attendance.edit-window-days}")
     private long editWindowDays;
@@ -68,7 +70,8 @@ public class AttendanceService {
                 .toList();
     }
 
-    public List<AttendanceResponse> getByPlayer(Long playerId) {
+    public List<AttendanceResponse> getByPlayer(Long playerId, UserPrincipal caller) {
+        playerAccessService.assertCanView(caller, playerId);
         return attendanceRepository.findByPlayerId(playerId).stream()
                 .map(attendanceMapper::toResponse)
                 .toList();
@@ -111,9 +114,10 @@ public class AttendanceService {
         return attendanceRepository.save(attendance);
     }
 
-    public AttendanceSummaryResponse getSummary(Long playerId, Long teamId) {
+    public AttendanceSummaryResponse getSummary(Long playerId, Long teamId, UserPrincipal caller) {
         findPlayerById(playerId);
         findTeamById(teamId);
+        playerAccessService.assertCanView(caller, playerId);
 
         List<Attendance> records = attendanceRepository.findByPlayerId(playerId).stream()
                 .filter(a -> a.getActivity().getTeam().getId().equals(teamId))
