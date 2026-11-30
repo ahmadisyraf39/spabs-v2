@@ -83,6 +83,8 @@ public class DataScopingTests extends BaseApiTest {
         return new Object[][] {
                 { "another child's fee records",  "/fee-records?playerId=" + otherChildId },
                 { "another parent's activities",  "/activities?parentId=" + otherParentId },
+                { "every user's account details",         "/users" },
+                { "every parent's address/contact",       "/parents" },
         };
     }
 
@@ -97,8 +99,6 @@ public class DataScopingTests extends BaseApiTest {
         return new Object[][] {
                 { "another child's profile (#9)",         "/players/" + otherChildId },
                 { "another child's attendance (#9)",      "/attendances?playerId=" + otherChildId },
-                { "every user's account details (#8)",    "/users" },
-                { "every parent's address/contact (#8)",  "/parents" },
         };
     }
 

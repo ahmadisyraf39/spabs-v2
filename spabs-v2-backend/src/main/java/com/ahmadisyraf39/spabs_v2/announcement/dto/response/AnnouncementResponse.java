@@ -19,6 +19,7 @@ public class AnnouncementResponse {
     private Long createdByUserId;
     private String title;
     private String content;
+    private String createdByName;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }

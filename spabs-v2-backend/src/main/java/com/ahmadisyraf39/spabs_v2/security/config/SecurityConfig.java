@@ -88,6 +88,9 @@ public class SecurityConfig {
                         .hasRole("COACH")
                         .requestMatchers(HttpMethod.GET, "/api/v1/parents/me")
                         .hasRole("PARENT")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/users", "/api/v1/users/**",
+                                "/api/v1/parents", "/api/v1/parents/**")
+                        .hasAnyRole("ADMIN", "SUPER_ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/v1/users/me")
                         .authenticated()
                         .requestMatchers(HttpMethod.PUT, "/api/v1/parents/me")

@@ -23,5 +23,6 @@ public interface AnnouncementMapper {
 
     @Mapping(source = "team.id", target = "teamId")
     @Mapping(source = "createdBy.id", target = "createdByUserId")
+    @Mapping(source = "createdBy.fullName", target = "createdByName")
     AnnouncementResponse toResponse(Announcement announcement);
 }
