@@ -118,7 +118,7 @@ public class PasswordResetTests extends BaseApiTest {
     }
 
     // Known bug: a second reset request fails with 401 (see issue #18). Remove the group once fixed.
-    @Test(groups = "known-bugs")
+    @Test
     public void newResetRequest_invalidatesTheEarlierToken() {
         String email = newUser();
         requestReset(email);
