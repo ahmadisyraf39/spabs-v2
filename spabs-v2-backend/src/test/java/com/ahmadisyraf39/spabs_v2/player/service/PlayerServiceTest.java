@@ -2,6 +2,7 @@ package com.ahmadisyraf39.spabs_v2.player.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.ahmadisyraf39.spabs_v2.common.exception.ResourceNotFoundException;
@@ -13,6 +14,8 @@ import com.ahmadisyraf39.spabs_v2.player.mapper.PlayerMapper;
 import com.ahmadisyraf39.spabs_v2.player.repository.PlayerRepository;
 import java.time.LocalDate;
 import java.util.Optional;
+
+import com.ahmadisyraf39.spabs_v2.security.UserPrincipal;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -28,8 +31,12 @@ class PlayerServiceTest {
     @Mock
     private PlayerMapper playerMapper;
 
+    @Mock
+    private PlayerAccessService playerAccessService;
+
     @InjectMocks
     private PlayerService playerService;
+
 
     @Test
     void create_savesAndReturnsMappedResponse() {
@@ -51,7 +58,8 @@ class PlayerServiceTest {
     void getById_notFound_throwsResourceNotFoundException() {
         when(playerRepository.findById(1L)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> playerService.getById(1L)).isInstanceOf(ResourceNotFoundException.class);
+        assertThatThrownBy(() -> playerService.getById(1L, mock(UserPrincipal.class)))
+                .isInstanceOf(ResourceNotFoundException.class);
     }
 
     @Test

@@ -7,6 +7,8 @@ import com.ahmadisyraf39.spabs_v2.player.entity.Player;
 import com.ahmadisyraf39.spabs_v2.player.mapper.PlayerMapper;
 import com.ahmadisyraf39.spabs_v2.player.repository.PlayerRepository;
 import java.util.List;
+
+import com.ahmadisyraf39.spabs_v2.security.UserPrincipal;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -16,14 +18,17 @@ public class PlayerService {
 
     private final PlayerRepository playerRepository;
     private final PlayerMapper playerMapper;
+    private final PlayerAccessService playerAccessService;
 
     public PlayerResponse create(PlayerRequest request) {
         Player player = playerMapper.toEntity(request);
         return playerMapper.toResponse(playerRepository.save(player));
     }
 
-    public PlayerResponse getById(Long id) {
-        return playerMapper.toResponse(findEntityById(id));
+    public PlayerResponse getById(Long id, UserPrincipal caller) {
+        Player player = findEntityById(id);
+        playerAccessService.assertCanView(caller, id);
+        return playerMapper.toResponse(player);
     }
 
     public List<PlayerResponse> getAll() {

@@ -57,14 +57,16 @@ public class AttendanceController {
     }
 
     @GetMapping(params = "playerId")
-    public ResponseEntity<List<AttendanceResponse>> getByPlayer(@RequestParam Long playerId) {
-        return ResponseEntity.ok(attendanceService.getByPlayer(playerId));
+    public ResponseEntity<List<AttendanceResponse>> getByPlayer(
+            @RequestParam Long playerId, @AuthenticationPrincipal UserPrincipal principal) {
+        return ResponseEntity.ok(attendanceService.getByPlayer(playerId, principal));
     }
 
     @GetMapping("/summary")
     public ResponseEntity<AttendanceSummaryResponse> getSummary(
-            @RequestParam Long playerId, @RequestParam Long teamId) {
-        return ResponseEntity.ok(attendanceService.getSummary(playerId, teamId));
+            @RequestParam Long playerId, @RequestParam Long teamId,
+            @AuthenticationPrincipal UserPrincipal principal) {
+        return ResponseEntity.ok(attendanceService.getSummary(playerId, teamId, principal));
     }
 
     @PutMapping("/{id}")
