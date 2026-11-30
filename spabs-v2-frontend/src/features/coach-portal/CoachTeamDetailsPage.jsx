@@ -3,10 +3,10 @@ import { Link, useParams } from 'react-router-dom'
 import Pagination from '../../components/ui/Pagination'
 import { getAttendanceSummary } from '../../lib/api/attendances'
 import { getPlayerTeamProgress } from '../../lib/api/playerProgress'
-import { getTeam } from '../../lib/api/teams'
+import { getTeam, getTeamCoachingStaff } from '../../lib/api/teams'
 import { attendanceProgressColor } from '../../lib/attendanceUtils'
 import { moduleProgressColor } from '../progress/progressEnums'
-import { getCoachingStaffForTeam, getRosterForTeam } from '../../lib/teamRelations'
+import { getRosterForTeam } from '../../lib/teamRelations'
 import { usePagination } from '../../lib/usePagination'
 
 export default function CoachTeamDetailsPage() {
@@ -27,7 +27,7 @@ export default function CoachTeamDetailsPage() {
         const [t, rosterList, staffList] = await Promise.all([
           getTeam(id),
           getRosterForTeam(id),
-          getCoachingStaffForTeam(id),
+          getTeamCoachingStaff(id),
         ])
         if (cancelled) return
         setTeam(t)

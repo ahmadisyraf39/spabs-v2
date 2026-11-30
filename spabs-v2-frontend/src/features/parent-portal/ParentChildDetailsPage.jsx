@@ -3,12 +3,12 @@ import { Link, useParams } from 'react-router-dom'
 import Pagination from '../../components/ui/Pagination'
 import { getAttendanceSummary } from '../../lib/api/attendances'
 import { getFeeRecordsByPlayer } from '../../lib/api/feeRecords'
-import { getPlayer } from '../../lib/api/players'
+import { getPlayer, getPlayerGuardians } from '../../lib/api/players'
 import { getPlayerTeamProgress } from '../../lib/api/playerProgress'
+import { getTeamCoachingStaff } from '../../lib/api/teams'
 import { getAge } from '../../lib/ageUtils'
 import { attendanceProgressColor } from '../../lib/attendanceUtils'
-import { getGuardiansForPlayer } from '../../lib/playerRelations'
-import { getCoachingStaffForTeam, getTeamHistoryForPlayer } from '../../lib/teamRelations'
+import { getTeamHistoryForPlayer } from '../../lib/teamRelations'
 import { usePagination } from '../../lib/usePagination'
 import { moduleProgressColor } from '../progress/progressEnums'
 
@@ -30,12 +30,12 @@ export default function ParentChildDetailsPage() {
       try {
         const [p, guardianList, history] = await Promise.all([
           getPlayer(id),
-          getGuardiansForPlayer(id),
+          getPlayerGuardians(id),
           getTeamHistoryForPlayer(id),
         ])
         if (cancelled) return
         const [staffLists, summaries, progressSummaries, feeRecords] = await Promise.all([
-          Promise.all(history.map((t) => getCoachingStaffForTeam(t.id))),
+          Promise.all(history.map((t) => getTeamCoachingStaff(t.id))),
           Promise.all(history.map((t) => getAttendanceSummary(id, t.id))),
           Promise.all(history.map((t) => getPlayerTeamProgress(id, t.id))),
           getFeeRecordsByPlayer(id),

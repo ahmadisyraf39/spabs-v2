@@ -8,6 +8,10 @@ export function getTeam(id) {
   return apiFetch(`/teams/${id}`)
 }
 
+export function getTeamCoachingStaff(teamId) {
+  return apiFetch(`/teams/${teamId}/coaches`)
+}
+
 export function createTeam(data) {
   return apiFetch('/teams', { method: 'POST', body: data })
 }
