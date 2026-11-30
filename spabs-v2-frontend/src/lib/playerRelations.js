@@ -1,6 +1,6 @@
 import { getUsers } from './api/users'
 import { getParents } from './api/profiles'
-import { getPlayers } from './api/players'
+import { getMyPlayers } from './api/players'
 import {
   deletePlayerParent,
   getPlayerParentsByParent,
@@ -50,7 +50,7 @@ export async function getGuardiansForPlayer(playerId) {
 }
 
 export async function getPlayersForParent(parentId) {
-  const [links, players] = await Promise.all([getPlayerParentsByParent(parentId), getPlayers()])
+  const [links, players] = await Promise.all([getPlayerParentsByParent(parentId), getMyPlayers()])
   const playerIds = new Set(links.map((link) => link.playerId))
   return players
     .filter((player) => playerIds.has(player.id))
