@@ -102,12 +102,37 @@ public class DataScopingTests extends BaseApiTest {
                 { "another child's attendance",         "/attendances?playerId=" + otherChildId },
                 { "another child's attendance summary", "/attendances/summary?playerId=" + otherChildId + "&teamId=" + otherTeamId },
                 { "every child's profile",              "/players" },
+                { "another child's guardians", "/players/" + otherChildId + "/guardians" },
         };
     }
 
     @Test(dataProvider = "parentForbiddenRequests")
     public void parent_accessingOtherFamiliesData_returns403(String description, String path) {
         assertForbidden(parentSpec, path);
+    }
+
+    @Test
+    public void parent_viewingOwnChildGuardians_returns200() {
+        given()
+            .spec(parentSpec)
+        .when()
+            .get("/players/{id}/guardians", ownChildId)
+        .then()
+            .log().ifValidationFails()
+            .statusCode(200)
+            .body("size()", greaterThan(0));
+    }
+
+    @Test
+    public void coach_viewingOwnTeamCoachingStaff_returns200() {
+        given()
+            .spec(coachSpec)
+        .when()
+            .get("/teams/{id}/coaches", ownTeamId)
+        .then()
+            .log().ifValidationFails()
+            .statusCode(200)
+            .body("size()", greaterThan(0));
     }
 
     //Coach
