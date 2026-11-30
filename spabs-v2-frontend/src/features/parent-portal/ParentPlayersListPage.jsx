@@ -3,7 +3,7 @@ import { Link, Navigate } from 'react-router-dom'
 import Pagination from '../../components/ui/Pagination'
 import { getMyParentProfile } from '../../lib/api/profiles'
 import { getAge } from '../../lib/ageUtils'
-import { getPlayersForParent } from '../../lib/playerRelations'
+import { getMyChildren } from '../../lib/playerRelations'
 import { usePagination } from '../../lib/usePagination'
 
 export default function ParentPlayersListPage() {
@@ -19,7 +19,7 @@ export default function ParentPlayersListPage() {
       setError(null)
       try {
         const parent = await getMyParentProfile()
-        const kids = await getPlayersForParent(parent.id)
+        const kids = await getMyChildren(parent.id)
         if (cancelled) return
         setChildren(kids.map((p) => ({ ...p, age: getAge(p.dateOfBirth) })))
       } catch (err) {

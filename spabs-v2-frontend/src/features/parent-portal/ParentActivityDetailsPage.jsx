@@ -5,7 +5,7 @@ import { getAttendancesByActivity } from '../../lib/api/attendances'
 import { getMyParentProfile } from '../../lib/api/profiles'
 import { getTeam } from '../../lib/api/teams'
 import { formatDateTime } from '../../lib/dateTimeUtils'
-import { getPlayersForParent } from '../../lib/playerRelations'
+import { getMyChildren } from '../../lib/playerRelations'
 import { getTeamHistoryForPlayer } from '../../lib/teamRelations'
 import { attendanceStatusBadgeClass } from '../activities/activityEnums'
 
@@ -28,7 +28,7 @@ export default function ParentActivityDetailsPage() {
         if (cancelled) return
         const [t, parent] = await Promise.all([getTeam(a.teamId), getMyParentProfile()])
         if (cancelled) return
-        const kids = await getPlayersForParent(parent.id)
+        const kids = await getMyChildren(parent.id)
         if (cancelled) return
         const [teamHistories, records] = await Promise.all([
           Promise.all(kids.map((k) => getTeamHistoryForPlayer(k.id))),

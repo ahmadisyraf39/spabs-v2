@@ -1,6 +1,6 @@
 import { getUsers } from './api/users'
 import { getParents } from './api/profiles'
-import { getMyPlayers } from './api/players'
+import { getPlayers, getMyPlayers } from './api/players'
 import {
   deletePlayerParent,
   getPlayerParentsByParent,
@@ -50,6 +50,18 @@ export async function getGuardiansForPlayer(playerId) {
 }
 
 export async function getPlayersForParent(parentId) {
+  const [links, players] = await Promise.all([getPlayerParentsByParent(parentId), getPlayers()])
+  const playerIds = new Set(links.map((link) => link.playerId))
+  return players
+    .filter((player) => playerIds.has(player.id))
+    .map((player) => ({
+      ...player,
+      relationship: links.find((link) => link.playerId === player.id)?.relationship,
+    }))
+}
+
+// For the parent portal: returns the logged-in parent's children.
+export async function getMyChildren(parentId) {
   const [links, players] = await Promise.all([getPlayerParentsByParent(parentId), getMyPlayers()])
   const playerIds = new Set(links.map((link) => link.playerId))
   return players
