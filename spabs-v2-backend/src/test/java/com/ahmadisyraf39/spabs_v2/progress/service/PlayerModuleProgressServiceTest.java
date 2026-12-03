@@ -1,7 +1,6 @@
 package com.ahmadisyraf39.spabs_v2.progress.service;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
@@ -311,5 +310,17 @@ class PlayerModuleProgressServiceTest {
         assertThat(response.getSkills()).hasSize(2);
         assertThat(response.getSkills().get(0).getSkillPercentage()).isEqualTo(100.0);
         assertThat(response.getSkills().get(1).getSkillPercentage()).isEqualTo(0.0);
+    }
+
+    @Test
+    void getPlayerTeamProgress_asCoachNotAssignedToTeam_isAllowed() {
+        Team team = Team.builder().id(10L).ageGroup(AgeGroup.U12).category(TeamCategory.BOYS).build();
+        when(playerRepository.findById(5L)).thenReturn(Optional.of(Player.builder().id(5L).build()));
+        when(teamRepository.findById(10L)).thenReturn(Optional.of(team));
+        when(skillRepository.findByAgeGroupAndCategory(AgeGroup.U12, TeamCategory.BOYS)).thenReturn(List.of());
+        when(playerModuleProgressRepository.findByPlayerId(5L)).thenReturn(List.of());
+
+        assertThatCode(() -> playerModuleProgressService.getPlayerTeamProgress(5L, 10L, principal(UserRole.COACH, 2L)))
+                .doesNotThrowAnyException();
     }
 }

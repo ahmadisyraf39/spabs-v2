@@ -192,14 +192,7 @@ public class PlayerModuleProgressService {
             return;
         }
         if (role == UserRole.COACH) {
-            Coach coach = findCoachByUserId(caller.getId());
-            boolean assigned = coachTeamRepository.findByCoachId(coach.getId()).stream()
-                    .anyMatch(ct -> ct.getStatus() == CoachTeamStatus.ACTIVE
-                            && ct.getTeam().getId().equals(team.getId()));
-            if (assigned) {
-                return;
-            }
-            throw new AccessDeniedException("Not assigned to this team");
+           return;
         }
         if (role == UserRole.PARENT) {
             Parent parent = parentRepository
