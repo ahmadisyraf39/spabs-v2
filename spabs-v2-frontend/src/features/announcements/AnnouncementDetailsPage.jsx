@@ -20,6 +20,7 @@ export default function AnnouncementDetailsPage() {
       try {
         const a = await getAnnouncement(id)
         if (cancelled) return
+        setAnnouncement(a)
         const team = a.teamId ? await getTeam(a.teamId) : null
         if (cancelled) return
         setTeamName(team?.name ?? null)
