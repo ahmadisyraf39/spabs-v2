@@ -51,6 +51,16 @@ public class TestDataApi {
         """.formatted(email, password, role));
     }
 
+    public int getUserIdByEmail(String email) {
+        return given()
+                    .spec(spec)
+                .when()
+                    .get("/users")
+                .then()
+                    .statusCode(200)
+                    .extract().path("find { it.email == '%s' }.id".formatted(email));
+    }
+
     public int createTeam(String name) {
         return post("/teams", """
             {"name": "%s", "category": "BOYS", "ageGroup": "U12"}
