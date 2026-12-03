@@ -18,12 +18,12 @@ public class RecurringActivityUiTests extends BaseUiTest {
     private TestDataApi adminApi;
     private RecurringActivityFormPage formPage;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void createApiClient() {
         adminApi = TestDataApi.loginAs(ADMIN_EMAIL, SAMPLE_PASSWORD);
     }
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void createPageAndLoginAsAdmin() {
         formPage = new RecurringActivityFormPage(driver, wait);
         loginAs(ADMIN_EMAIL, SAMPLE_PASSWORD, "/dashboard/admin");

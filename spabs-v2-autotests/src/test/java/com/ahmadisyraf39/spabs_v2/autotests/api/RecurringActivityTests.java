@@ -24,7 +24,7 @@ public class RecurringActivityTests extends BaseApiTest {
     private RequestSpecification adminSpec;
     private TestDataApi adminApi;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void loginAsAdmin() {
         adminSpec = authSpec(loginAndGetToken(ADMIN_EMAIL, ADMIN_PASSWORD));
         adminApi = TestDataApi.loginAs(ADMIN_EMAIL, ADMIN_PASSWORD);

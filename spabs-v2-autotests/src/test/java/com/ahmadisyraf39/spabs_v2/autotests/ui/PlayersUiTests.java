@@ -19,7 +19,7 @@ public class PlayersUiTests extends BaseUiTest {
     private PlayerFormPage playerFormPage;
     private PlayerDetailsPage playerDetailsPage;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void createPagesAndLoginAsAdmin() {
         playersListPage = new PlayersListPage(driver, wait);
         playerFormPage = new PlayerFormPage(driver, wait);

@@ -22,12 +22,12 @@ public class FeesUiTests extends BaseUiTest {
     private FeeRecordsPage feeRecordsPage;
     private ParentFeesPage parentFeesPage;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void createApiClient() {
         adminApi = TestDataApi.loginAs(ADMIN_EMAIL, SAMPLE_PASSWORD);
     }
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void createPages() {
         feeRecordsPage = new FeeRecordsPage(driver, wait);
         parentFeesPage = new ParentFeesPage(driver, wait);

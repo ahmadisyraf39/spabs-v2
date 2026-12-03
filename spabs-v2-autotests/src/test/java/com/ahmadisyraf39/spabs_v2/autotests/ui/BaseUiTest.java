@@ -27,7 +27,7 @@ public abstract class BaseUiTest {
 
     protected static final String SAMPLE_PASSWORD = "Password123";
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void startBrowser() {
         ChromeOptions options = new ChromeOptions();
         if (TestConfig.HEADLESS) {

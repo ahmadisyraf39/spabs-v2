@@ -21,7 +21,7 @@ public class AuthTests extends BaseApiTest {
 
     private String testUserEmail;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void createTestUser() {
         testUserEmail = "auth" + System.currentTimeMillis() + "@spabs.example";
 

@@ -32,7 +32,7 @@ public class PortalSmokeUiTests extends BaseUiTest {
     private int parentUserId;
     private int skillId;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void createTestData() {
         TestDataApi adminApi = TestDataApi.loginAs(ADMIN_EMAIL, SAMPLE_PASSWORD);
         long ts = System.currentTimeMillis();

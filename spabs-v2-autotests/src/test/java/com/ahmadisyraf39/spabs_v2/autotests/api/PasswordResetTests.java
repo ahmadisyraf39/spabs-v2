@@ -30,7 +30,7 @@ public class PasswordResetTests extends BaseApiTest {
 
     private TestDataApi adminApi;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void createAdminClient() {
         adminApi = TestDataApi.loginAs(ADMIN_EMAIL, ADMIN_PASSWORD);
     }

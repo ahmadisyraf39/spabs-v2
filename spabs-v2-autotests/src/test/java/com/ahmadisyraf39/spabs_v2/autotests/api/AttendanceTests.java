@@ -31,7 +31,7 @@ public class AttendanceTests extends BaseApiTest {
     private TestDataApi adminApi;
     private TestDataApi coachApi;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void loginUsers() {
         adminSpec = authSpec(loginAndGetToken(ADMIN_EMAIL, PASSWORD));
         coachSpec = authSpec(loginAndGetToken(COACH_EMAIL, PASSWORD));

@@ -35,7 +35,7 @@ public class DataScopingTests extends BaseApiTest {
     private int unrelatedAnnouncementId;
     private int otherTeamChildId;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void prepareUsersAndData() {
         parentSpec = authSpec(loginAndGetToken(PARENT_EMAIL, PASSWORD));
         coachSpec = authSpec(loginAndGetToken(COACH_EMAIL, PASSWORD));

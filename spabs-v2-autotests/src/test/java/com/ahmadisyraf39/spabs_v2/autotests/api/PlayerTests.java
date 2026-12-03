@@ -20,7 +20,7 @@ public class PlayerTests extends BaseApiTest {
     private String token;
     private RequestSpecification adminSpec;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void loginAsAdmin() {
         token = loginAndGetToken(ADMIN_EMAIL, ADMIN_PASSWORD);
         adminSpec = authSpec(token);
