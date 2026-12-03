@@ -112,12 +112,17 @@ every change goes through a pull request, and the test check must pass before it
 
 **Bugs found by the tests** (filed as GitHub Issues):
 
-| Issue | Finding |
-|---|---|
-| #8 | `GET /users` and `GET /parents` return every user's contact details to any logged-in user |
-| #9 | A parent can read another child's profile and attendance |
-| #10 | A coach can read the roster of a team they don't coach (needs a product decision) |
-| #12 | "Today" used the UTC date, so dates were a day behind between 00:00 and 08:00 MYT (fixed) |
+| Issue | Finding | Status |
+|-------|---|---|
+| #8    | `GET /users` and `GET /parents` returned every user's contact details to any logged-in user | Fixed |
+| #9    | A parent could read other children's profiles and attendance | Fixed |
+| #10   | A coach could read other teams' rosters and guardian contacts | By design; guardian phone and email limited to own teams |
+| #12   | "Today" used the UTC date, so dates were a day behind between 00:00 and 08:00 MYT | Fixed |
+| #18   | A second password reset request failed (missing transaction, shown as 401) | Fixed |
+| #19   | change-password accepted passwords shorter than 8 characters | Fixed |
+| #24   | Portal detail pages broke after the #8 fix (regression, found by manual testing) | Fixed |
+| #26   | The admin parent details page broke after the #9 fix (regression, found by manual testing) | Fixed |
+| #28   | The coach player page failed for players with history in another team (found by manual testing) | Fixed |
 
 Setting up CI also surfaced environment bugs: a container running on UTC rejected valid attendance
 records, and date inputs typed in one browser locale were read differently in another. Both are
@@ -238,8 +243,6 @@ compose.yaml        — full stack: PostgreSQL, backend, frontend, Mailpit
 
 ## Known gaps
 
-- Data scoping: some `GET` endpoints return records outside the caller's own teams or children
-  (issues #8, #9, #10). The tests for these are tagged `known-bugs` until fixed.
 - Several delete flows (e.g. deleting a Module with recorded progress, or a paid fee record) can
   surface as raw unhandled errors rather than a clean validation message — see inline TODOs.
 - Config values that must change before any real deployment are marked `TODO` in
