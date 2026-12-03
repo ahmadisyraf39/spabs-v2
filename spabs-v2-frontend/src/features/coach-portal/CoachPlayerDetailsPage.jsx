@@ -136,7 +136,12 @@ export default function CoachPlayerDetailsPage() {
                     {g.phoneNumber && (
                       <span className="text-base-content/70 text-sm">Phone: {g.phoneNumber}</span>
                     )}
-                    <span className="text-base-content/70 text-sm">{g.email}</span>
+                    {g.email && <span className="text-base-content/70 text-sm">{g.email}</span>}
+                    {!g.phoneNumber && !g.email && (
+                      <span className="text-base-content/60 text-sm">
+                        Phone and email are only shown for players in teams you coach.
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>

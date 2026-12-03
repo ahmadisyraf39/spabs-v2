@@ -105,13 +105,8 @@ Tests that need a special state (e.g. a user who must change their password) cre
 
 Tests that document an unfixed bug are tagged `groups = "known-bugs"` and reference a GitHub Issue. CI excludes them with `-DexcludedGroups=known-bugs`, so a red build always means something *new* broke. When a bug is fixed, remove the tag so its test runs again.
 
-| Issue | Bug |
-|---|---|
-| #8 | `GET /users` and `GET /parents` return every user's contact details to any logged-in user |
-| #9 | A parent can read another child's profile and attendance |
-| #10 | A coach can read the roster of a team they don't coach (needs a product decision) |
-
-To run only these tests: `mvn test -Dgroups=known-bugs`
+There are no open known bugs at the moment. Past ones (fixed or decided) are listed in the
+[main README](../README.md#automated-testing--ci).
 
 ## CI (GitHub Actions)
 
