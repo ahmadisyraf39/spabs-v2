@@ -33,6 +33,7 @@ public class DataScopingTests extends BaseApiTest {
     private int otherCoachId;
     private int unrelatedActivityId;
     private int unrelatedAnnouncementId;
+    private int otherTeamChildId;
 
     @BeforeClass
     public void prepareUsersAndData() {
@@ -53,9 +54,14 @@ public class DataScopingTests extends BaseApiTest {
         int myCoachId = TestDataApi.loginAs(COACH_EMAIL, PASSWORD).getMyCoachId();
         ownTeamId = adminApi.createTeam("Scoping Own Team " + ts);
         adminApi.assignCoachToTeam(myCoachId, ownTeamId);
+        adminApi.addPlayerToTeam(ownChildId, ownTeamId, LocalDate.now().toString());
         otherTeamId = adminApi.createTeam("Scoping Other Team " + ts);
         otherCoachId = adminApi.getIds("/coaches").stream()
                 .filter(id -> id != myCoachId).findFirst().orElseThrow();
+
+        otherTeamChildId = adminApi.createPlayer("Scoping Other Team Child " + ts);
+        adminApi.linkPlayerToParent(otherTeamChildId, otherParentId);
+        adminApi.addPlayerToTeam(otherTeamChildId, otherTeamId, LocalDate.now().toString());
 
         // Data for a team neither parent1's children nor coach1 belong to
         String tomorrow = LocalDateTime.now().plusDays(1)
@@ -161,17 +167,60 @@ public class DataScopingTests extends BaseApiTest {
         assertForbidden(coachSpec, path);
     }
 
-    // Needs a decision: see issue #10
-    @DataProvider(name = "coachKnownBugRequests")
-    public Object[][] coachKnownBugRequests() {
-        return new Object[][] {
-                { "roster of a team they don't coach (#10)", "/player-teams?teamId=" + otherTeamId },
-        };
+    // By design (#10): coaches may view other teams' rosters (cover sessions, scouting, moving players)
+    @Test
+    public void coach_viewingOtherTeamRoster_isAllowedByDesign() {
+        given()
+            .spec(coachSpec)
+            .queryParam("teamId", otherTeamId)
+        .when()
+            .get("/player-teams")
+        .then()
+            .log().ifValidationFails()
+            .statusCode(200);
     }
 
-    @Test(dataProvider = "coachKnownBugRequests", groups = "known-bugs")
-    public void coach_accessingOtherCoachesData_knownBug_returns403(String description, String path) {
-        assertForbidden(coachSpec, path);
+    @Test
+    public void coach_viewingGuardiansOfOwnTeamPlayer_seesEmail() {
+        given()
+            .spec(coachSpec)
+        .when()
+            .get("/players/{id}/guardians", ownChildId)
+        .then()
+            .log().ifValidationFails()
+            .statusCode(200)
+            .body("size()", greaterThan(0))
+            .body("[0].email", notNullValue());
+    }
+
+    // By design (#10): every coach sees guardians' emergency contacts; phone and email only for their own teams.
+    @Test
+    public void coach_viewingGuardiansOfOtherTeamPlayer_seesEmergencyContactOnly() {
+        given()
+            .spec(coachSpec)
+        .when()
+            .get("/players/{id}/guardians", otherTeamChildId)
+        .then()
+            .log().ifValidationFails()
+            .statusCode(200)
+            .body("size()", greaterThan(0))
+            .body("[0].fullName", notNullValue())
+            .body("[0].email", nullValue())
+            .body("[0].phoneNumber", nullValue());
+    }
+
+    // By design (#10): coaches may view any player's skill progress; recording stays limited to their own teams
+    @Test
+    public void coach_viewingProgressOfOtherTeamPlayer_isAllowedByDesign() {
+        given()
+            .spec(coachSpec)
+            .queryParam("playerId", otherTeamChildId)
+            .queryParam("teamId", otherTeamId)
+        .when()
+            .get("/player-progress/summary")
+        .then()
+            .log().ifValidationFails()
+            .statusCode(200);
     }
 
     //"My" endpoints
