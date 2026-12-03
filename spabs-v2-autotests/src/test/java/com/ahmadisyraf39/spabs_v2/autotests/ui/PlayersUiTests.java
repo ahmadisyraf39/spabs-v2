@@ -19,7 +19,7 @@ public class PlayersUiTests extends BaseUiTest {
     private PlayerFormPage playerFormPage;
     private PlayerDetailsPage playerDetailsPage;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void createPagesAndLoginAsAdmin() {
         playersListPage = new PlayersListPage(driver, wait);
         playerFormPage = new PlayerFormPage(driver, wait);
@@ -28,7 +28,7 @@ public class PlayersUiTests extends BaseUiTest {
         loginAs(ADMIN_EMAIL, SAMPLE_PASSWORD, "/dashboard/admin");
     }
 
-    @Test
+    @Test(groups = "smoke")
     public void createPlayer_viaForm_showsInPlayersList() {
         String name = uniqueName();
 

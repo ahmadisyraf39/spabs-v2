@@ -25,7 +25,7 @@ public class MembershipHistoryTests extends BaseApiTest {
     private RequestSpecification adminSpec;
     private TestDataApi adminApi;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void loginAsAdmin() {
         adminSpec = authSpec(loginAndGetToken(ADMIN_EMAIL, PASSWORD));
         adminApi = TestDataApi.loginAs(ADMIN_EMAIL, PASSWORD);

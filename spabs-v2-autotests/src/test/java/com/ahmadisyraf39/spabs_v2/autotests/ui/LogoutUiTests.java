@@ -16,13 +16,13 @@ public class LogoutUiTests extends BaseUiTest {
 
     private Sidebar sidebar;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void loginAsAdmin() {
         loginAs(ADMIN_EMAIL, SAMPLE_PASSWORD, "/dashboard/admin");
         sidebar = new Sidebar(driver, wait);
     }
 
-    @Test
+    @Test(groups = "smoke")
     public void logout_redirectsToLoginAndRemovesToken() {
         Assert.assertNotNull(getStoredToken(), "Precondition: a token is stored after login");
 

@@ -14,7 +14,7 @@ public class MembershipHistoryUiTests extends BaseUiTest {
 
     private TestDataApi adminApi;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void createApiClient() {
         adminApi = TestDataApi.loginAs(ADMIN_EMAIL, SAMPLE_PASSWORD);
     }

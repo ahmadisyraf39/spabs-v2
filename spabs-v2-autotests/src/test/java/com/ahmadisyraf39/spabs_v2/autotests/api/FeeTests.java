@@ -25,7 +25,7 @@ public class FeeTests extends BaseApiTest {
 
     private RequestSpecification adminSpec;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void loginAsAdmin() {
         adminSpec = authSpec(loginAndGetToken(ADMIN_EMAIL, ADMIN_PASSWORD));
     }

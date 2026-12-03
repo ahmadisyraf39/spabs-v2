@@ -16,7 +16,7 @@ public abstract class BaseApiTest {
 
     protected static final String LOGIN_ENDPOINT = "/auth/login";
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void configureRestAssured() {
         RestAssured.baseURI = TestConfig.API_BASE_URL;
 

@@ -27,7 +27,7 @@ public class RoleAccessTests extends BaseApiTest {
 
     private Map<String, RequestSpecification> specByRole;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void loginAllRoles() {
         specByRole = Map.of(
                 "ADMIN",  authSpec(loginAndGetToken("admin.sample@spabs.example", PASSWORD)),

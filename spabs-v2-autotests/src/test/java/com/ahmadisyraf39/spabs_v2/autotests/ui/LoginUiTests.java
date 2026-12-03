@@ -21,7 +21,7 @@ public class LoginUiTests extends BaseUiTest {
 
     private LoginPage loginPage;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void createPages() {
         loginPage = new LoginPage(driver, wait);
     }

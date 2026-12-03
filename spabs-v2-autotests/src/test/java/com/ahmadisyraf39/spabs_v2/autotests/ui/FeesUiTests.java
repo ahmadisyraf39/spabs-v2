@@ -22,18 +22,18 @@ public class FeesUiTests extends BaseUiTest {
     private FeeRecordsPage feeRecordsPage;
     private ParentFeesPage parentFeesPage;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void createApiClient() {
         adminApi = TestDataApi.loginAs(ADMIN_EMAIL, SAMPLE_PASSWORD);
     }
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void createPages() {
         feeRecordsPage = new FeeRecordsPage(driver, wait);
         parentFeesPage = new ParentFeesPage(driver, wait);
     }
 
-    @Test
+    @Test(groups = "smoke")
     public void admin_marksFeeAsPaid_statusBecomesPaid() {
         long ts = System.currentTimeMillis();
         String playerName = "Fee UI " + ts;
