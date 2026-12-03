@@ -22,7 +22,7 @@ public class LogoutUiTests extends BaseUiTest {
         sidebar = new Sidebar(driver, wait);
     }
 
-    @Test
+    @Test(groups = "smoke")
     public void logout_redirectsToLoginAndRemovesToken() {
         Assert.assertNotNull(getStoredToken(), "Precondition: a token is stored after login");
 

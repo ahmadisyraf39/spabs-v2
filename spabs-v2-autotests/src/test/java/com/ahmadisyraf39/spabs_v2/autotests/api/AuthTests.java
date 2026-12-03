@@ -30,6 +30,7 @@ public class AuthTests extends BaseApiTest {
     }
 
     // POST /auth/login
+    @Test(groups = "smoke")
     public void login_withValidCredentials_returnsToken() {
         given()
             .contentType(ContentType.JSON)

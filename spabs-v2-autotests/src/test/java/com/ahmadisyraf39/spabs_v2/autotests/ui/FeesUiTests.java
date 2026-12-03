@@ -33,7 +33,7 @@ public class FeesUiTests extends BaseUiTest {
         parentFeesPage = new ParentFeesPage(driver, wait);
     }
 
-    @Test
+    @Test(groups = "smoke")
     public void admin_marksFeeAsPaid_statusBecomesPaid() {
         long ts = System.currentTimeMillis();
         String playerName = "Fee UI " + ts;

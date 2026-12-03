@@ -43,7 +43,8 @@ public class PasswordUiTests extends BaseUiTest {
         TestDataApi.loginAs(email, NEW_PASSWORD);
     }
 
-    @Test
+    // Needs Mailpit: exclude with -DexcludedGroups=mailpit when running against the live site
+    @Test(groups = {"smoke", "mailpit"})
     public void forgotPassword_emailedLink_letsUserSetNewPassword() {
         String email = newUser();
 

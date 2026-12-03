@@ -28,7 +28,7 @@ public class PlayersUiTests extends BaseUiTest {
         loginAs(ADMIN_EMAIL, SAMPLE_PASSWORD, "/dashboard/admin");
     }
 
-    @Test
+    @Test(groups = "smoke")
     public void createPlayer_viaForm_showsInPlayersList() {
         String name = uniqueName();
 

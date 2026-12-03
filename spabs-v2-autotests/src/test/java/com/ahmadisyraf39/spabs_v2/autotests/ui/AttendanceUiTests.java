@@ -24,7 +24,7 @@ public class AttendanceUiTests extends BaseUiTest {
         coachApi = TestDataApi.loginAs(COACH_EMAIL, SAMPLE_PASSWORD);
     }
 
-    @Test
+    @Test(groups = "smoke")
     public void coach_marksAttendance_isSaved() {
         long ts = System.currentTimeMillis();
         String playerName = "Attendance UI " + ts;

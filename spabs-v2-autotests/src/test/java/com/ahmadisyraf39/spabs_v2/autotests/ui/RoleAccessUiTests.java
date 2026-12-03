@@ -25,7 +25,7 @@ public class RoleAccessUiTests extends BaseUiTest {
         };
     }
 
-    @Test(dataProvider = "roleDashboards")
+    @Test(dataProvider = "roleDashboards", groups = "smoke")
     public void login_eachRole_landsOnOwnDashboard(String email, String expectedPath) {
         loginAs(email, SAMPLE_PASSWORD, expectedPath);
 
