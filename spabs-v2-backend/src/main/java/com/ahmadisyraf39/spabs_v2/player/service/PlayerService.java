@@ -51,6 +51,7 @@ public class PlayerService {
     public List<GuardianResponse> getGuardians(Long playerId, UserPrincipal caller) {
         findEntityById(playerId);
         playerAccessService.assertCanView(caller, playerId);
+        boolean showPersonalContacts = playerAccessService.canViewPersonalContacts(caller, playerId);
         return playerParentRepository.findByPlayerId(playerId).stream()
                 .map(link -> {
                     Parent parent = link.getParent();
@@ -59,8 +60,8 @@ public class PlayerService {
                             link.getId(),
                             parent.getId(),
                             user.getFullName(),
-                            user.getEmail(),
-                            user.getPhoneNumber(),
+                            showPersonalContacts ? user.getEmail() : null,
+                            showPersonalContacts ? user.getPhoneNumber() : null,
                             parent.getEmergencyContact(),
                             link.getRelationship().name());
                 })
