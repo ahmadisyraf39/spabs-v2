@@ -147,6 +147,9 @@ public class SampleDataSeeder implements CommandLineRunner {
 
     private final Random random = new Random(42);
 
+    // Separate generator, so adding phone numbers doesn't change the rest of the sample data
+    private final Random phoneRandom = new Random(7);
+
     private final Set<String> usedFullNames = new HashSet<>();
 
     private final TeamRepository teamRepository;
@@ -892,11 +895,16 @@ public class SampleDataSeeder implements CommandLineRunner {
                 AnnouncementRequest.builder().teamId(teamId).title(title).content(content).build(), admin);
     }
 
+    private String samplePhoneNumber() {
+        return "01" + (2 + phoneRandom.nextInt(8)) + "-" + (1000000 + phoneRandom.nextInt(9000000));
+    }
+
     private UserPrincipal createPerson(String email, String fullName, UserRole role) {
         UserResponse response = userService.create(UserRequest.builder()
                 .email(email)
                 .password(SAMPLE_PASSWORD)
                 .fullName(fullName)
+                .phoneNumber(samplePhoneNumber())
                 .role(role)
                 .active(true)
                 .build());

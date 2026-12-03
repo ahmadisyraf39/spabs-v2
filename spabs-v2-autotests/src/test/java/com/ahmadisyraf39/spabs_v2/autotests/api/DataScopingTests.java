@@ -181,16 +181,17 @@ public class DataScopingTests extends BaseApiTest {
     }
 
     @Test
-    public void coach_viewingGuardiansOfOwnTeamPlayer_seesEmail() {
+    public void coach_viewingGuardiansOfOwnTeamPlayer_seesPhoneAndEmail() {
         given()
-            .spec(coachSpec)
-        .when()
-            .get("/players/{id}/guardians", ownChildId)
-        .then()
-            .log().ifValidationFails()
-            .statusCode(200)
-            .body("size()", greaterThan(0))
-            .body("[0].email", notNullValue());
+                .spec(coachSpec)
+                .when()
+                .get("/players/{id}/guardians", ownChildId)
+                .then()
+                .log().ifValidationFails()
+                .statusCode(200)
+                .body("size()", greaterThan(0))
+                .body("[0].email", notNullValue())
+                .body("[0].phoneNumber", notNullValue());
     }
 
     // By design (#10): every coach sees guardians' emergency contacts; phone and email only for their own teams.
