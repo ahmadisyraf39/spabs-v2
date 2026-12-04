@@ -100,6 +100,8 @@ jobs:
           DB_URL: jdbc:postgresql://localhost:5432/spabs_v2
           DB_USERNAME: postgres
           DB_PASSWORD: test
+          JWT_SECRET: "spabs-v2-ci-only-secret-not-for-production"
+          SUPER_ADMIN_PASSWORD: "ChangeMe123!"
           MAIL_HOST: localhost
           MAIL_PORT: "1025"
         run: mvn -B test
