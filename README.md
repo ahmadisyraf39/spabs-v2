@@ -5,6 +5,25 @@ Sports academy player & business management system — tracks players, teams, co
 training/matches, attendance, skill progress, fees, inventory, sponsorships, and finances for a
 youth sports academy. Two-part project: a Spring Boot REST API and a React SPA that consumes it.
 
+## Live demo
+
+**https://d1mfa5wmud8au0.cloudfront.net**
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin.sample@spabs.example` | `Password123` |
+| Coach | `coach1@spabs.example` | `Password123` |
+| Parent | `parent1@spabs.example` | `Password123` |
+
+- The demo data is reset every night (around 03:00 MYT), so feel free to try anything.
+- Email is disabled on the demo, so password reset emails aren't sent.
+- Hosted on AWS: the React frontend on S3 behind CloudFront, and the Spring Boot backend with
+  PostgreSQL in Docker on EC2 (Sydney). The API is served through the same CloudFront address
+  under `/api/*`, and only CloudFront can reach the server. Secrets live in an `.env` file on the
+  server, never in the repository.
+- The smoke test suite runs against this live environment (see
+  [Automated testing & CI](#automated-testing--ci)).
+
 ## Re-engineered from SPABS
 
 SPABS-V2 is a ground-up re-engineering of [SPABS](https://github.com/ahmadisyraf39/spabs), an
@@ -109,6 +128,20 @@ The `spabs-v2-autotests/` module holds an automated test suite for the running a
 workflow starts the full stack with Docker Compose, runs the API tests and the UI tests in headless
 Chrome, and uploads the test reports, failure screenshots and container logs. `main` is protected:
 every change goes through a pull request, and the test check must pass before it can be merged.
+
+**Smoke tests against production:** the `smoke` group (every main page for each role, plus
+login, creating a player, marking a fee paid, recording attendance and logout) also runs against
+the live deployment:
+
+```bash
+mvn test -Dgroups=smoke -DexcludedGroups=mailpit \
+  -DBASE_URL=https://d1mfa5wmud8au0.cloudfront.net \
+  -DAPI_BASE_URL=https://d1mfa5wmud8au0.cloudfront.net/api/v1
+```
+
+The password reset test is excluded there (`mailpit` group), since the live demo has no mail
+server. The first run against production also found a config bug: the test URLs were hard-coded
+to localhost, so the settings were ignored (fixed in #36).
 
 **Bugs found by the tests** (filed as GitHub Issues):
 
