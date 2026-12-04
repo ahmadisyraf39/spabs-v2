@@ -49,18 +49,19 @@ spring:
           writetimeout: 5000
           localhost: "localhost"
 
-# TODO: move jwt.secret out of source control (env var) before any real deployment.
+# Must be set via the JWT_SECRET env var (at least 32 characters). There is deliberately no default:
+# the app refuses to start without it, so a known secret can never run in production.
 jwt:
-  secret: "c3BhYnMtdjItZGV2LW9ubHktc2VjcmV0LWRvLW5vdC11c2UtaW4tcHJvZHVjdGlvbi1jaGFuZ2UtbWU="
+  secret: ${JWT_SECRET}
   expiration-ms: 86400000
 
 # One-time bootstrap account, created on startup if no SUPER_ADMIN exists yet.
-# TODO: override via env vars and change the password before any real deployment.
+# The password must be set via SUPER_ADMIN_PASSWORD (no default, same reason as JWT_SECRET).
 app:
   seed:
     super-admin:
-      email: "superadmin@spabs.example"
-      password: "ChangeMe123!"
+      email: ${SUPER_ADMIN_EMAIL:superadmin@spabs.example}
+      password: ${SUPER_ADMIN_PASSWORD}
     # Off by default — never runs unintentionally (incl. any real deployment). Enable with
     # --app.seed.sample-data.enabled=true for a local run to get a full sample dataset for
     # frontend development. Safe to leave enabled across restarts; no-ops once data exists.
