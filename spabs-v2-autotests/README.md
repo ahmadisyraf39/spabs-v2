@@ -152,6 +152,8 @@ $env:SPRING_DATASOURCE_PASSWORD="test"
 $env:APP_SEED_SAMPLEDATA_ENABLED="true"
 $env:MAIL_HOST="localhost"
 $env:MAIL_PORT="1025"
+$env:JWT_SECRET="spabs-v2-local-dev-only-secret-not-for-production"
+$env:SUPER_ADMIN_PASSWORD="ChangeMe123!"
 ./mvnw spring-boot:run
 ```
 
@@ -163,6 +165,8 @@ SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5433/spabs_v2 \
 SPRING_DATASOURCE_PASSWORD=test \
 APP_SEED_SAMPLEDATA_ENABLED=true \
 MAIL_HOST=localhost MAIL_PORT=1025 \
+JWT_SECRET=spabs-v2-local-dev-only-secret-not-for-production \
+SUPER_ADMIN_PASSWORD='ChangeMe123!' \
 ./mvnw spring-boot:run
 ```
 
@@ -172,6 +176,7 @@ Notes:
 
 - **`SPRING_DATASOURCE_*` instead of `DB_URL` / `DB_PASSWORD`:** `application-local.yaml` may set the datasource directly, and `SPRING_DATASOURCE_*` variables take priority over every YAML file.
 - **`SAMPLEDATA` has no underscore:** Spring maps `app.seed.sample-data.enabled` to an environment variable by removing the dash.
+- **`JWT_SECRET` and `SUPER_ADMIN_PASSWORD` are required:** they have no default, so the backend refuses to start without them. The values above are dev-only; `compose.yaml` and CI use their own, and production uses real secrets from an `.env` file on the server.
 - **Mail:** Mailpit's SMTP port isn't published to your PC, so welcome emails fail fast here. That's intended; the full Docker stack sends them to Mailpit.
 - **IntelliJ:** with *Delegate IDE build/run actions to Maven* on, the run configuration's environment variables are **not** passed to the backend, and it silently connects to your dev database. Use the terminal commands above.
 

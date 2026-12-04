@@ -162,20 +162,36 @@ cd spabs-v2-backend
 ./mvnw spring-boot:run
 ```
 
-Configuration (`src/main/resources/application.yaml`) reads these environment variables, all with
-local-friendly defaults except the DB password and mail username:
+Configuration (`src/main/resources/application.yaml`) reads these environment variables. The
+secrets have **no default**: the backend refuses to start without them, so a known value can never
+run in production.
 
 | Variable | Default |
 |---|---|
 | `DB_URL` | `jdbc:postgresql://localhost:5432/spabs_v2` |
 | `DB_USERNAME` | `postgres` |
 | `DB_PASSWORD` | *(required)* |
+| `JWT_SECRET` | *(required, at least 32 characters)* |
+| `SUPER_ADMIN_PASSWORD` | *(required)* |
+| `SUPER_ADMIN_EMAIL` | `superadmin@spabs.example` |
 | `MAIL_HOST` | `smtp.gmail.com` |
 | `MAIL_PORT` | `587` |
 | `MAIL_USERNAME` | *(empty)* |
 
-A `SUPER_ADMIN` account (`superadmin@spabs.example` / `ChangeMe123!`) is seeded automatically on
-first startup.
+For local development, put dev-only values in `application-local.yaml` (gitignored), e.g.:
+
+```yaml
+jwt:
+  secret: "spabs-v2-local-dev-only-secret-not-for-production"
+app:
+  seed:
+    super-admin:
+      password: "ChangeMe123!"
+```
+
+A `SUPER_ADMIN` account is seeded on first startup with `SUPER_ADMIN_EMAIL` and
+`SUPER_ADMIN_PASSWORD`. Locally (and in `compose.yaml`) that's `superadmin@spabs.example` /
+`ChangeMe123!`; it must change its password on first login.
 
 ##### Sample data
 
